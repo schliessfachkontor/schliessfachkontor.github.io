@@ -186,6 +186,8 @@
       box-shadow: 0 34px 64px -30px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(216, 187, 135, .22);
     }
     .plate-frame img { display: block; width: 100%; }
+    .plate-frame a { display: block; }
+    .plate-frame a:focus-visible { outline-offset: 4px; }
     .plate figcaption {
       display: flex; flex-wrap: wrap; justify-content: space-between;
       gap: 6px 12px; margin-top: 14px;
@@ -265,7 +267,9 @@
 
       <figure class="plate">
         <div class="plate-frame">
-          <img src="locker-key-logo.png" alt="Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel" width="1536" height="1024">
+          <a href="index.html" aria-label="Zur Startseite von SCHLIESSFACHKONTOR">
+            <img src="locker-key-logo.png" alt="Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel" width="1536" height="1024">
+          </a>
         </div>
         <figcaption><span>Schließfachkontor</span><span>Schließfach und Schlüssel</span></figcaption>
       </figure>
