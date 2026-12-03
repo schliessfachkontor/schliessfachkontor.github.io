@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://schliessfachkontor.github.io/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://schliessfachkontor.github.io/locker-key-logo.png</image:loc>
+      <image:title>SCHLIESSFACHKONTOR Logo</image:title>
+      <image:caption>Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel</image:caption>
+    </image:image>
+  </url>
+</urlset>

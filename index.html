@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://schliessfachkontor.github.io/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://schliessfachkontor.github.io/sitemap.xml">
+  <title>SCHLIESSFACHKONTOR – Schließfachvermietung für Unternehmen und Events</title>
+  <meta name="description" content="SCHLIESSFACHKONTOR – flexible Schließfachlösungen für Unternehmen, Veranstaltungen und temporäre Standorte. Übersichtlich geplant, unkompliziert gemietet.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#002666">
+  <meta name="application-name" content="SCHLIESSFACHKONTOR">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="SCHLIESSFACHKONTOR">
+  <meta property="og:url" content="https://schliessfachkontor.github.io/">
+  <meta property="og:title" content="SCHLIESSFACHKONTOR – Schließfachvermietung">
+  <meta property="og:description" content="Flexible Schließfachlösungen. Klar organisiert. Einfach gemietet.">
+  <meta property="og:image" content="https://schliessfachkontor.github.io/locker-key-logo.png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://schliessfachkontor.github.io/locker-key-logo.png">
+  <meta name="twitter:image:alt" content="Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel">
+
+  <link rel="icon" type="image/png" href="locker-key-logo.png">
+  <link rel="apple-touch-icon" href="locker-key-logo.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SCHLIESSFACHKONTOR",
+    "alternateName": "Schließfachkontor",
+    "url": "https://schliessfachkontor.github.io/",
+    "description": "Schließfachvermietung für Unternehmen, Veranstaltungen und temporäre Standorte.",
+    "logo": "https://schliessfachkontor.github.io/locker-key-logo.png"
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #002666;
+      --navy-2: #001c50;
+      --navy-3: #001136;
+      --ink: #131f2c;
+      --muted: #5b6878;
+      --paper: #fbfaf6;
+      --soft: #f3f0e8;
+      --line: #e2ddd1;
+      --brass: #8d6836;
+      --brass-light: #d8bb87;
+      --max: 1140px;
+      --head: 82px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; }
+    ::selection { background: rgba(211, 178, 122, .4); }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .section { padding: clamp(64px, 8vw, 104px) 0; scroll-margin-top: calc(var(--head) + 20px); }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: fixed; left: 16px; top: -80px; z-index: 100;
+      padding: 12px 18px; background: var(--navy); color: #fff;
+      font-size: 13px; text-decoration: none; transition: top .2s;
+    }
+    .skip:focus { top: 12px; }
+
+    /* ---------- Header ---------- */
+    .site-head {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 250, 246, .92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-row {
+      min-height: var(--head);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+    .brand-mark { display: block; width: 92px; flex: none; }
+    .brand-type { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .brand-name {
+      font-size: clamp(10px, 2.9vw, 13px);
+      font-weight: 700;
+      letter-spacing: clamp(.08em, .5vw, .18em);
+      line-height: 1;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 9px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); line-height: 1;
+    }
+    .site-nav { display: flex; align-items: center; gap: 30px; }
+    .site-nav a {
+      color: #3a4757; text-decoration: none;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .site-nav a:hover { color: var(--navy); }
+    .site-nav .nav-cta {
+      padding: 12px 18px; background: var(--navy); color: #fff;
+      border: 1px solid var(--navy); border-radius: 2px;
+      transition: background .2s, border-color .2s;
+    }
+    .site-nav .nav-cta:hover { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(90% 80% at 88% -10%, #0a418f 0%, rgba(10, 65, 143, 0) 62%),
+        linear-gradient(158deg, #00307a 0%, #002157 48%, #001136 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+      background-size: 92px 92px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.15) 70%, transparent);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.15) 70%, transparent);
+    }
+    .hero-inner {
+      position: relative;
+      padding: clamp(34px, 4.4vw, 46px) 0 clamp(48px, 5.4vw, 64px);
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--brass);
+    }
+    .kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; flex: none; }
+    .kicker--light { color: var(--brass-light); }
+    .kicker--light::before { opacity: .8; }
+    .hero :focus-visible, .contact :focus-visible { outline-color: #eddbb8; }
+
+    .hero-title {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 44px;
+      margin-top: clamp(20px, 3vw, 30px);
+    }
+    .wordmark {
+      font-size: clamp(36px, 11.5vw, 104px);
+      line-height: .87;
+      letter-spacing: -.045em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0;
+    }
+    .wm-a, .wm-b { display: block; white-space: nowrap; }
+    .wm-b {
+      margin-top: .09em;
+      font-weight: 400;
+      letter-spacing: .26em;
+      margin-right: -.26em;
+      color: #f2ecdd;
+    }
+    .hero-scope {
+      list-style: none; margin: 0 0 6px; padding: 0;
+      width: 236px; flex: none;
+      border-top: 1px solid rgba(255, 255, 255, .22);
+      font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255, 255, 255, .82);
+    }
+    .hero-scope li { padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .hero-scope li:last-child { border-bottom: 0; }
+
+    .hero-body {
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      align-items: start;
+      gap: clamp(32px, 5vw, 72px);
+      margin-top: clamp(26px, 3.4vw, 38px);
+      padding-top: clamp(24px, 3vw, 32px);
+      border-top: 1px solid rgba(255, 255, 255, .17);
+    }
+    .claim {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(21px, 2.4vw, 29px);
+      line-height: 1.32;
+      letter-spacing: -.012em;
+      color: #f1e7d4;
+      margin: 0 0 16px;
+      max-width: 520px;
+    }
+    .lead {
+      max-width: 500px; margin: 0;
+      color: #b9c6dc; font-size: 15.5px; line-height: 1.75;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 22px;
+      background: #f7f3e9; color: var(--navy);
+      border: 1px solid transparent; border-radius: 2px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      text-decoration: none; cursor: pointer;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .btn:hover { background: #fff; }
+    .btn .arrow { transition: transform .2s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+    .btn--ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .38); }
+    .btn--ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .8); }
+    .btn--light { background: #fff; color: var(--navy); }
+
+    /* ---------- Logo plate ---------- */
+    .brand-plate { width: min(100%, 512px); justify-self: end; margin: 4px 0 0; }
+    .brand-plate-frame {
+      padding: 11px;
+      background: #fff;
+      border: 1px solid rgba(216, 187, 135, .65);
+      box-shadow: 0 34px 64px -30px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(216, 187, 135, .22);
+    }
+    .brand-plate img {
+      display: block; width: 100%;
+      aspect-ratio: 2.4 / 1;
+      object-fit: cover;
+      object-position: 50% 44%;
+    }
+    .brand-plate figcaption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px;
+      margin-top: 12px;
+      font-size: 8.5px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .brand-plate figcaption span:last-child { color: rgba(255, 255, 255, .55); letter-spacing: .18em; }
+
+    /* ---------- Sections ---------- */
+    .section-head { max-width: 700px; margin-bottom: clamp(34px, 4vw, 52px); }
+    .section h2 {
+      margin: 16px 0 14px;
+      color: var(--navy);
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      font-weight: 700;
+    }
+    .section-head p { margin: 0; max-width: 620px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+    .section--soft {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* ---------- Cards ---------- */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      min-height: 210px; padding: 26px 26px 30px;
+      background: #fff; border: 1px solid var(--line);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--brass), rgba(141, 104, 54, 0));
+    }
+    .card-top { display: flex; align-items: baseline; gap: 12px; }
+    .card-no {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px; font-style: italic; color: var(--brass);
+    }
+    .card-label {
+      font-size: 9px; font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .card h3 {
+      margin: 18px 0 9px;
+      color: var(--navy); font-size: 20px; line-height: 1.3;
+      letter-spacing: -.015em;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #cdbfa2;
+      box-shadow: 0 20px 44px -18px rgba(0, 38, 102, .22);
+    }
+
+    /* ---------- Process ---------- */
+    .process {
+      display: grid; grid-template-columns: .95fr 1.05fr;
+      gap: clamp(32px, 6vw, 80px); align-items: start;
+    }
+    .process-copy { margin: 0; max-width: 620px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+    .process-note {
+      margin: 28px 0 0; padding-top: 22px;
+      border-top: 1px solid #d9d2c2;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic; font-size: 20px; line-height: 1.45;
+      color: var(--navy); max-width: 340px;
+    }
+    .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d9d2c2; }
+    .steps li {
+      display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: baseline;
+      padding: 21px 0; border-bottom: 1px solid #d9d2c2;
+    }
+    .step-no {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px; font-style: italic; color: var(--brass);
+    }
+    .step-title { font-size: 16px; font-weight: 600; color: var(--ink); letter-spacing: -.005em; }
+
+    /* ---------- Contact ---------- */
+    .contact {
+      position: relative; overflow: hidden;
+      padding: clamp(56px, 7vw, 86px) 0;
+      background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy-3) 100%);
+      color: #fff;
+      scroll-margin-top: calc(var(--head) + 20px);
+    }
+    .contact::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(60% 120% at 100% 0%, rgba(216, 187, 135, .1), transparent 60%);
+      pointer-events: none;
+    }
+    .contact-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.15fr .85fr;
+      gap: clamp(32px, 5vw, 64px); align-items: center;
+    }
+    .contact h2 {
+      margin: 16px 0 14px;
+      color: #fff; font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.12; letter-spacing: -.03em;
+    }
+    .contact p { margin: 0; color: #b9c6dc; font-size: 15.5px; }
+    .contact .actions { margin-top: 28px; }
+    .contact-plate {
+      justify-self: end; width: min(100%, 400px);
+      padding: 26px 26px 22px;
+      border: 1px solid rgba(216, 187, 135, .34);
+      background: rgba(255, 255, 255, .03);
+    }
+    .contact-mark { display: block; width: 100%; filter: brightness(0) invert(1); opacity: .96; }
+    .contact-caption {
+      margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid rgba(216, 187, 135, .28);
+      display: flex; justify-content: space-between; gap: 10px;
+      font-size: 8.5px; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .contact-caption span:last-child { color: rgba(255, 255, 255, .5); }
+
+    /* ---------- Footer ---------- */
+    .site-foot {
+      padding: 26px 0 30px;
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      font-size: 11px; color: var(--muted);
+    }
+    .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .foot-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--navy); font-weight: 700;
+      font-size: 10.5px; letter-spacing: .16em; text-decoration: none;
+    }
+    .foot-brand img { width: 40px; flex: none; }
+    .foot-meta { letter-spacing: .06em; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1120px) {
+      .hero-title { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .hero-scope { display: none; }
+    }
+    @media (max-width: 900px) {
+      .hero-body { grid-template-columns: 1fr; align-items: start; }
+      .brand-plate { justify-self: start; }
+      .process { grid-template-columns: 1fr; gap: 36px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-plate { display: none; }
+    }
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+    @media (max-width: 720px) {
+      :root { --head: 72px; }
+      .wrap { width: calc(100% - 36px); }
+      .site-nav { gap: 14px; }
+      .site-nav a:not(.nav-cta) { display: none; }
+      .site-nav .nav-cta { padding: 10px 15px; font-size: 10px; }
+      .brand-mark { width: 56px; }
+      .brand { gap: 12px; }
+      .brand-sub { font-size: 8px; letter-spacing: .16em; }
+      .brand-plate { width: 100%; }
+      .card { padding: 24px 22px 26px; }
+      .foot-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+    @media (max-width: 420px) {
+      .brand-mark { width: 38px; }
+      .brand { gap: 10px; }
+      .brand-name { font-size: 9.5px; letter-spacing: .1em; }
+      .brand-sub { display: none; }
+      .site-nav .nav-cta { padding: 9px 12px; }
+      .actions .btn { flex: 1 1 100%; }
+      .brand-plate figcaption { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="SCHLIESSFACHKONTOR – zur Startseite">
+        <img class="brand-mark" src="locker-key-mark.png" alt="" width="92" height="40">
+        <span class="brand-type">
+          <span class="brand-name">SCHLIESSFACHKONTOR</span>
+          <span class="brand-sub">Schließfachvermietung</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="#loesungen">Lösungen</a>
+        <a href="#ablauf">Ablauf</a>
+        <a class="nav-cta" href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <span class="kicker kicker--light">Schließfachvermietung</span>
+
+        <div class="hero-title">
+          <h1 class="wordmark">
+            <span class="wm-a" aria-hidden="true">SCHLIESSFACH</span>
+            <span class="wm-b" aria-hidden="true">KONTOR</span>
+            <span class="sr-only">Schließfachkontor – Schließfachvermietung</span>
+          </h1>
+          <ul class="hero-scope" aria-label="Einsatzbereiche">
+            <li>Unternehmen</li>
+            <li>Veranstaltungen</li>
+            <li>Temporäre Standorte</li>
+          </ul>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="claim">Raum für das, was Ihnen wichtig ist.</p>
+            <p class="lead">Flexible Schließfachlösungen für temporären und dauerhaften Bedarf. Übersichtlich geplant, unkompliziert gemietet und passend zu Ihrem Einsatzort.</p>
+            <div class="actions">
+              <a class="btn" href="#kontakt">Anfrage stellen <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost" href="#loesungen">Unsere Lösungen</a>
+            </div>
+          </div>
+
+          <figure class="brand-plate">
+            <div class="brand-plate-frame">
+              <img src="locker-key-logo.png" alt="Logo von SCHLIESSFACHKONTOR: Schließfach und Schlüssel" width="1536" height="1024" decoding="async">
+            </div>
+            <figcaption><span>Schließfachkontor</span><span>Schließfachvermietung</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loesungen">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Unsere Leistungen</span>
+          <h2>Die passende Schließfachlösung.</h2>
+          <p>Ob für einen begrenzten Zeitraum oder als feste Einrichtung: Der Bedarf bestimmt die passende Lösung.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><span class="card-no">01</span><span class="card-label">Unternehmen</span></div>
+            <h3>Für Betriebe</h3>
+            <p>Schließfachmöglichkeiten für Mitarbeitende, Besucher und betriebliche Bereiche.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="card-no">02</span><span class="card-label">Veranstaltungen</span></div>
+            <h3>Für Events</h3>
+            <p>Temporäre Aufbewahrungslösungen für Veranstaltungen, Messen und besondere Anlässe.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="card-no">03</span><span class="card-label">Standorte</span></div>
+            <h3>Für wechselnde Anforderungen</h3>
+            <p>Planbare Mietlösungen, wenn zusätzliche Schließfächer nur zeitweise benötigt werden.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="ablauf">
+      <div class="wrap process">
+        <div>
+          <span class="kicker">Einfach organisiert</span>
+          <h2>Von der Anfrage zur passenden Lösung.</h2>
+          <p class="process-copy">Jeder Standort hat andere Anforderungen. Deshalb beginnt eine passende Schließfachlösung mit den richtigen Eckdaten.</p>
+          <p class="process-note">Klar organisiert.<br>Einfach gemietet.</p>
+        </div>
+        <ul class="steps">
+          <li><span class="step-no">01</span><span class="step-title">Bedarf und Einsatzort beschreiben</span></li>
+          <li><span class="step-no">02</span><span class="step-title">Zeitraum und Umfang abstimmen</span></li>
+          <li><span class="step-no">03</span><span class="step-title">Passende Mietlösung besprechen</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="kontakt">
+      <div class="wrap contact-grid">
+        <div>
+          <span class="kicker kicker--light">Kontakt</span>
+          <h2>Sie planen einen Schließfachbedarf?</h2>
+          <p>Sprechen Sie mit uns über Ihren gewünschten Einsatz.</p>
+          <div class="actions">
+            <a class="btn btn--light" href="mailto:kontakt@example.com?subject=Anfrage%20Schlie%C3%9Ffachvermietung">Kontakt aufnehmen <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="contact-plate" aria-hidden="true">
+          <img class="contact-mark" src="locker-key-mark.png" alt="" width="340" height="146">
+          <div class="contact-caption"><span>Schließfachkontor</span><span>Vermietung</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <a class="foot-brand" href="#top" aria-label="SCHLIESSFACHKONTOR – nach oben">
+        <img src="locker-key-mark.png" alt="" width="40" height="17">
+        <span>SCHLIESSFACHKONTOR</span>
+      </a>
+      <span class="foot-meta">© 2026 · Schließfachvermietung</span>
+    </div>
+  </footer>
+</body>
+</html>
