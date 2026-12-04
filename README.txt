@@ -3,6 +3,7 @@ Live URL after deployment: https://schliessfachkontor.github.io/
 
 CONTENTS
 - index.html
+- bereich.html         (internal object area: access code L68-KH004#B21, topics KH004 / KH004bis)
 - locker-key-logo.png   (original logo: hero image, favicon, og/twitter image, schema logo)
 - locker-key-mark.png   (transparent logo: header, contact panel, footer)
 - robots.txt

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /bereich.html
 
 Sitemap: https://schliessfachkontor.github.io/sitemap.xml

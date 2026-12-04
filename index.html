@@ -238,6 +238,58 @@
     .btn--ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .8); }
     .btn--light { background: #fff; color: var(--navy); }
 
+    /* ---------- Access ---------- */
+    .access-band {
+      position: relative;
+      border-top: 1px solid rgba(255, 255, 255, .17);
+      background: rgba(0, 0, 0, .18);
+      scroll-margin-top: calc(var(--head) + 20px);
+    }
+    .access-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px 40px;
+      padding: 20px 0 24px;
+    }
+    .access-head { min-width: 210px; }
+    .access-head .kicker { font-size: 9.5px; }
+    .access-hint {
+      margin: 7px 0 0;
+      font-size: 11.5px; line-height: 1.5;
+      color: rgba(255, 255, 255, .58);
+    }
+    .access-form { display: flex; flex-direction: column; flex: 0 1 auto; }
+    .access-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+    .access-input {
+      flex: 0 1 330px; width: 330px; min-width: 0; min-height: 48px;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 2px;
+      color: #fff;
+      font: inherit;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: .16em; text-transform: uppercase;
+      transition: border-color .2s, background .2s;
+    }
+    .access-input::placeholder {
+      color: rgba(255, 255, 255, .34);
+      font-weight: 400; letter-spacing: .12em;
+    }
+    .access-input:hover { border-color: rgba(255, 255, 255, .5); }
+    .access-input:focus {
+      outline: 2px solid var(--brass-light); outline-offset: 2px;
+      border-color: transparent; background: rgba(255, 255, 255, .09);
+    }
+    .access-input[aria-invalid="true"] { border-color: #e2a08a; }
+    .access-submit { flex: none; }
+    .access-status {
+      margin: 8px 0 0;
+      min-height: 15px;
+      font-size: 11.5px; letter-spacing: .02em; line-height: 1.4;
+      color: var(--brass-light);
+    }
+    .access-status.is-error { color: #f2b9a6; }
+
     /* ---------- Logo plate ---------- */
     .brand-plate { width: min(100%, 512px); justify-self: end; margin: 4px 0 0; }
     .brand-plate-frame {
@@ -412,6 +464,11 @@
     @media (max-width: 720px) {
       :root { --head: 72px; }
       .wrap { width: calc(100% - 36px); }
+      .access-inner { align-items: stretch; gap: 14px; }
+      .access-form { width: 100%; }
+      .access-row { flex-wrap: wrap; }
+      .access-input { flex: 1 1 180px; width: auto; }
+      .access-submit { flex: 1 1 auto; }
       .site-nav { gap: 14px; }
       .site-nav a:not(.nav-cta) { display: none; }
       .site-nav .nav-cta { padding: 10px 15px; font-size: 10px; }
@@ -453,6 +510,7 @@
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#loesungen">Lösungen</a>
         <a href="#ablauf">Ablauf</a>
+        <a href="#zugang">Zugang</a>
         <a class="nav-cta" href="#kontakt">Kontakt</a>
       </nav>
     </div>
@@ -493,6 +551,25 @@
             </div>
             <figcaption><span>Schließfachkontor</span><span>Schließfachvermietung</span></figcaption>
           </figure>
+        </div>
+      </div>
+
+      <div class="access-band" id="zugang">
+        <div class="wrap access-inner">
+          <div class="access-head">
+            <span class="kicker kicker--light">Zugang</span>
+            <p class="access-hint">Zugangscode aus Ihrer Vereinbarung eingeben.</p>
+          </div>
+          <form class="access-form" id="zugang-form" novalidate>
+            <label class="sr-only" for="zugangscode">Zugangscode</label>
+            <div class="access-row">
+              <input class="access-input" id="zugangscode" name="zugangscode" type="text"
+                     placeholder="Code eingeben" autocomplete="off" autocapitalize="characters"
+                     spellcheck="false" aria-describedby="zugang-status">
+              <button class="btn btn--light access-submit" type="submit">Öffnen <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="access-status" id="zugang-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
@@ -567,5 +644,60 @@
       <span class="foot-meta">© 2026 · Schließfachvermietung · <a href="logo.html">Marke</a></span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('zugang-form');
+      if (!form) return;
+
+      var input = document.getElementById('zugangscode');
+      var status = document.getElementById('zugang-status');
+      var STORAGE_KEY = 'sfk-zugang';
+      var CODES = { 'L68-KH004#B21': 'kh004' };
+
+      function normalize(value) {
+        return value.replace(/[\s\u00a0]+/g, '').toUpperCase();
+      }
+
+      function setStatus(message, isError) {
+        status.textContent = message;
+        status.classList.toggle('is-error', Boolean(isError));
+      }
+
+      input.addEventListener('input', function () {
+        input.removeAttribute('aria-invalid');
+        if (status.textContent) setStatus('', false);
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var code = normalize(input.value);
+
+        if (!code) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          setStatus('Bitte geben Sie Ihren Zugangscode ein.', true);
+          return;
+        }
+
+        if (!Object.prototype.hasOwnProperty.call(CODES, code)) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          input.select();
+          setStatus('Dieser Zugangscode ist nicht gültig. Bitte prüfen Sie Ihre Eingabe.', true);
+          return;
+        }
+
+        try {
+          sessionStorage.setItem(STORAGE_KEY, code);
+        } catch (error) {
+          /* Ohne Sitzungsspeicher fragt die Zielseite den Code erneut ab. */
+        }
+
+        setStatus('Zugang bestätigt. Bereich wird geöffnet …', false);
+        window.location.href = 'bereich.html';
+      });
+    })();
+  </script>
 </body>
 </html>

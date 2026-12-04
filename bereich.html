@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#002666">
+  <meta name="application-name" content="SCHLIESSFACHKONTOR">
+  <title>Objektbereich · SCHLIESSFACHKONTOR</title>
+  <meta name="description" content="Objektbereich von SCHLIESSFACHKONTOR – Zugang für zugeordnete Objekte.">
+
+  <link rel="icon" type="image/png" href="locker-key-logo.png">
+  <link rel="apple-touch-icon" href="locker-key-logo.png">
+
+  <style>
+    :root {
+      --navy: #002666;
+      --navy-2: #001c50;
+      --navy-3: #001136;
+      --ink: #131f2c;
+      --muted: #5b6878;
+      --paper: #fbfaf6;
+      --soft: #f3f0e8;
+      --line: #e2ddd1;
+      --brass: #8d6836;
+      --brass-light: #d8bb87;
+      --max: 1140px;
+      --head: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--head) + 24px);
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1 { margin: 0; }
+    ::selection { background: rgba(211, 178, 122, .4); }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      padding: 0; overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 10.5px; font-weight: 700;
+      letter-spacing: .24em; text-transform: uppercase;
+      color: var(--brass);
+    }
+    .kicker::before { content: ""; width: 30px; height: 1px; background: currentColor; flex: none; }
+    .kicker--light { color: var(--brass-light); }
+
+    /* ---------- Gate (fallback for direct visits) ---------- */
+    .gate {
+      position: relative;
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: 44px 0;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(90% 80% at 88% -10%, #0a418f 0%, rgba(10, 65, 143, 0) 62%),
+        linear-gradient(158deg, #00307a 0%, #002157 48%, #001136 100%);
+    }
+    .gate::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+      background-size: 92px 92px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.15) 70%, transparent);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.15) 70%, transparent);
+    }
+    .gate-inner {
+      position: relative;
+      width: min(460px, calc(100% - 40px));
+    }
+    .gate-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      margin-bottom: 26px;
+      color: #fff; text-decoration: none;
+      font-size: 9.5px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    .gate-brand img {
+      width: 54px; flex: none;
+      filter: brightness(0) invert(1); opacity: .95;
+    }
+    .gate-card {
+      padding: clamp(28px, 5vw, 42px);
+      border: 1px solid rgba(216, 187, 135, .34);
+      background: rgba(255, 255, 255, .035);
+      box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7);
+    }
+    .gate-card h1 {
+      margin: 14px 0 10px;
+      font-size: clamp(28px, 6vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    .gate-lead {
+      margin: 0 0 24px;
+      font-size: 14.5px; line-height: 1.65;
+      color: #b9c6dc;
+    }
+    .gate-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .gate-row { display: flex; gap: 8px; }
+    .gate-input {
+      flex: 1 1 auto; min-width: 0; min-height: 47px;
+      padding: 0 14px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .3);
+      border-radius: 2px;
+      color: #fff;
+      font: inherit;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase;
+    }
+    .gate-input::placeholder { color: rgba(255, 255, 255, .34); font-weight: 400; }
+    .gate-input:focus { outline: 2px solid var(--brass-light); outline-offset: 2px; border-color: transparent; }
+    .gate-input[aria-invalid="true"] { border-color: #e2a08a; }
+    .gate-submit {
+      flex: none; min-height: 47px; padding: 0 18px;
+      background: #f7f3e9; color: var(--navy);
+      border: 1px solid transparent; border-radius: 2px;
+      font: inherit; font-size: 10.5px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .gate-submit:hover { background: #fff; }
+    .gate-status {
+      margin: 10px 0 0; min-height: 17px;
+      font-size: 11.5px; line-height: 1.45;
+      color: var(--brass-light);
+    }
+    .gate-status.is-error { color: #f2b9a6; }
+    .gate-back {
+      display: inline-block;
+      margin-top: 22px; padding-bottom: 3px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255, 255, 255, .72);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, .28);
+      transition: color .2s, border-color .2s;
+    }
+    .gate-back:hover { color: #fff; border-color: var(--brass-light); }
+    .gate-foot {
+      margin: 26px 0 0;
+      font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(255, 255, 255, .38);
+    }
+
+    /* ---------- Header ---------- */
+    .app-head {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251, 250, 246, .92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .app-head-row {
+      min-height: var(--head);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .brand-mark { display: block; width: 80px; flex: none; }
+    .brand-type { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .brand-name {
+      font-size: clamp(10px, 2.6vw, 12px);
+      font-weight: 700;
+      letter-spacing: clamp(.08em, .4vw, .16em);
+      line-height: 1;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 8.5px; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); line-height: 1;
+    }
+    .app-home {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      color: var(--navy); text-decoration: none;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase;
+      transition: border-color .2s, background .2s;
+    }
+    .app-home:hover { border-color: #c9b995; background: #fff; }
+    .head-tools { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: flex; gap: 3px;
+      padding: 3px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .lang-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 26px; padding: 0;
+      border: 1px solid transparent; background: #fff;
+      opacity: .68;
+      cursor: pointer;
+      transition: opacity .2s, border-color .2s, background .2s;
+    }
+    .lang-btn:hover { opacity: 1; background: var(--soft); }
+    .lang-btn.is-active { opacity: 1; border-color: var(--navy); background: #fff; }
+    .lang-flag {
+      display: block;
+      width: 21px; height: 14px;
+      border: 1px solid rgba(0, 0, 0, .2);
+    }
+    .home-icon { display: none; width: 16px; height: 16px; flex: none; }
+    .app-home-label, .app-home-arrow { display: inline; }
+
+    /* ---------- Shell ---------- */
+    .shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+      padding: clamp(30px, 4vw, 48px) 0 clamp(56px, 7vw, 88px);
+    }
+
+    /* ---------- Sidebar ---------- */
+    .side { position: sticky; top: calc(var(--head) + 26px); }
+    .side-label {
+      margin: 0 0 12px;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .topic-nav { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+    .topic-link {
+      position: relative;
+      display: flex; align-items: baseline; gap: 12px;
+      padding: 15px 14px 15px 16px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink); text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .topic-link::before {
+      content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 2px;
+      background: transparent; transition: background .2s;
+    }
+    .topic-link:hover { background: rgba(0, 38, 102, .045); }
+    .topic-link.is-active { background: #fff; }
+    .topic-link.is-active::before { background: var(--brass); }
+    .topic-no {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px; font-style: italic; color: var(--brass);
+    }
+    .topic-code {
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .06em; color: var(--ink);
+    }
+    .topic-link.is-active .topic-code { color: var(--navy); }
+    .side-back {
+      display: inline-block;
+      margin-top: 22px; padding-bottom: 2px;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .side-back:hover { color: var(--navy); border-color: var(--brass); }
+
+    /* ---------- Panels ---------- */
+    .panel { min-width: 0; }
+    .panel-title {
+      margin: 14px 0 0;
+      color: var(--navy);
+      font-size: clamp(36px, 5.4vw, 54px);
+      line-height: 1;
+      letter-spacing: -.04em;
+      font-weight: 700;
+    }
+    .panel-lead {
+      margin: 14px 0 0;
+      max-width: 620px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px; line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ---------- Case file ---------- */
+    .case-file {
+      margin-top: clamp(26px, 3.4vw, 38px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      box-shadow: 0 26px 54px -38px rgba(0, 38, 102, .45);
+    }
+    .case-band {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 4px 20px;
+      padding: 12px clamp(18px, 3vw, 30px);
+      background: var(--navy);
+      color: rgba(255, 255, 255, .72);
+      font-size: 8px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .case-unit { color: var(--brass-light); }
+    .case-body { padding: clamp(20px, 3.2vw, 34px); }
+    .case-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 14px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .case-label {
+      display: block;
+      font-size: 8px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .case-ref {
+      display: block;
+      margin-top: 6px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--navy);
+    }
+    .case-ref-note { font-weight: 400; color: var(--muted); }
+    .case-stamp {
+      flex: none;
+      padding: 6px 10px;
+      border: 2px solid rgba(138, 51, 40, .6);
+      box-shadow: inset 0 0 0 1px rgba(138, 51, 40, .35);
+      color: #8a3328;
+      font-size: 8.5px; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+    .case-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 28px;
+      margin: 20px 0 0;
+    }
+    .case-meta > div { min-width: 0; }
+    .case-meta > div:first-child { grid-column: 1 / -1; }
+    .case-meta dt {
+      margin: 0 0 5px;
+      font-size: 8px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .case-meta dd {
+      margin: 0;
+      font-size: 13.5px; line-height: 1.6;
+      color: var(--ink);
+    }
+    .case-section { margin-top: 26px; }
+    .case-section h2 {
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      font-size: 9px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .case-section p {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 15px; line-height: 1.8;
+      color: #25313f;
+    }
+    .case-status {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: var(--soft);
+      border-left: 2px solid var(--brass);
+    }
+    .case-status-label {
+      font-size: 8px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--brass);
+    }
+    .case-status-value { font-size: 13px; font-weight: 600; color: var(--navy); }
+    .case-rows {
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+    .case-rows > div {
+      display: grid;
+      grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
+      gap: 8px 24px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .case-rows dt {
+      margin: 0;
+      padding-top: 2px;
+      font-size: 8px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .case-rows dd {
+      margin: 0;
+      font-size: 13.5px; line-height: 1.6;
+      color: var(--ink);
+    }
+    .case-amount {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px; font-weight: 700;
+      line-height: 1.2; letter-spacing: -.01em;
+      color: var(--navy);
+    }
+    .case-file--restricted { border-top-color: #8a3328; }
+    .case-file--restricted .case-status {
+      background: rgba(138, 51, 40, .055);
+      border-left-color: #8a3328;
+    }
+    .case-file--restricted .case-status-label { color: #8a3328; }
+
+    /* ---------- Footer ---------- */
+    .site-foot {
+      padding: 22px 0 26px;
+      border-top: 1px solid var(--line);
+      font-size: 10px; color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+    .foot-brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--navy); font-weight: 700;
+      font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+      text-decoration: none;
+    }
+    .foot-brand img { width: 38px; flex: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .shell { grid-template-columns: 1fr; gap: 26px; }
+      .side { position: static; }
+      .topic-nav { flex-direction: row; gap: 8px; border-top: 0; border-bottom: 0; }
+      .topic-link {
+        flex: 1 1 0; justify-content: center;
+        padding: 12px 10px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .topic-link::before { display: none; }
+      .topic-link.is-active { background: var(--navy); border-color: var(--navy); }
+      .topic-link.is-active .topic-code { color: #fff; }
+      .topic-link.is-active .topic-no { color: var(--brass-light); }
+      .side-back { margin-top: 16px; }
+    }
+    @media (max-width: 720px) {
+      :root { --head: 64px; }
+      .wrap { width: calc(100% - 36px); }
+      .brand-mark { width: 54px; }
+      .brand { gap: 11px; }
+      .brand-name { font-size: 9.5px; letter-spacing: .1em; }
+      .app-home { padding: 10px; }
+      .app-home-label, .app-home-arrow { display: none; }
+      .home-icon { display: block; }
+      .head-tools { gap: 8px; }
+      .brand-sub { font-size: 8px; }
+      .case-meta { grid-template-columns: 1fr; }
+      .case-body { padding: 20px; }
+      .case-band { padding: 11px 20px; }
+      .case-ref-note { display: block; margin-top: 3px; }
+    }
+    @media (max-width: 600px) {
+      .topic-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topic-link[data-topic="unreferenced"] { grid-column: 1 / -1; }
+      .case-rows > div { grid-template-columns: 1fr; gap: 3px; }
+    }
+    @media (max-width: 420px) {
+      .brand-mark { width: 40px; }
+      .brand-name { font-size: 9.5px; letter-spacing: .09em; }
+      .brand-sub { display: none; }
+      .gate-row { flex-direction: column; }
+      .gate-submit { width: 100%; }
+      .panel-title { font-size: 34px; }
+    }
+    @media (max-width: 340px) {
+      .brand-name { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Zugangssperre: sichtbar, solange kein gültiger Code hinterlegt ist. -->
+  <div class="gate" id="gate">
+    <div class="gate-inner">
+      <a class="gate-brand" href="index.html" aria-label="SCHLIESSFACHKONTOR – zur Startseite">
+        <img src="locker-key-mark.png" alt="" width="54" height="24">
+        <span>Schließfachkontor</span>
+      </a>
+      <div class="gate-card">
+        <span class="kicker kicker--light">Zugang</span>
+        <h1>Objektbereich</h1>
+        <p class="gate-lead">Bitte geben Sie den Zugangscode aus Ihrer Vereinbarung ein.</p>
+        <form class="gate-form" id="gate-form" novalidate>
+          <label class="gate-label" for="gate-code">Zugangscode</label>
+          <div class="gate-row">
+            <input class="gate-input" id="gate-code" name="code" type="text"
+                   placeholder="Code eingeben" autocomplete="off" autocapitalize="characters"
+                   spellcheck="false" aria-describedby="gate-status">
+            <button class="gate-submit" type="submit">Öffnen <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="gate-status" id="gate-status" role="status" aria-live="polite"></p>
+        </form>
+        <a class="gate-back" href="index.html">← Zur Startseite</a>
+        <noscript><p class="gate-status is-error">Bitte aktivieren Sie JavaScript, um den Objektbereich zu öffnen.</p></noscript>
+      </div>
+      <p class="gate-foot">Schließfachkontor · Objektbereich</p>
+    </div>
+  </div>
+
+  <!-- Inhalt, der erst nach gültigem Zugangscode erscheint. -->
+  <div class="app" id="app" hidden>
+    <header class="app-head">
+      <div class="wrap app-head-row">
+        <a class="brand" href="index.html" aria-label="SCHLIESSFACHKONTOR – zur Startseite">
+          <img class="brand-mark" src="locker-key-mark.png" alt="" width="80" height="35">
+          <span class="brand-type">
+            <span class="brand-name">SCHLIESSFACHKONTOR</span>
+            <span class="brand-sub">Objektbereich</span>
+          </span>
+        </a>
+        <div class="head-tools">
+          <div class="lang-switch" role="group" aria-label="Sprache der Dokumente">
+            <button class="lang-btn is-active" type="button" data-lang="de" aria-pressed="true" title="Dokumente auf Deutsch">
+              <svg class="lang-flag" viewBox="0 0 30 18" aria-hidden="true" focusable="false">
+                <rect width="30" height="6" fill="#1a1a1a"/>
+                <rect y="6" width="30" height="6" fill="#d20f0f"/>
+                <rect y="12" width="30" height="6" fill="#f2c200"/>
+              </svg>
+              <span class="sr-only">Deutsch</span>
+            </button>
+            <button class="lang-btn" type="button" data-lang="en" aria-pressed="false" title="Dokumente auf Englisch">
+              <svg class="lang-flag" viewBox="0 0 30 18" aria-hidden="true" focusable="false">
+                <rect width="30" height="18" fill="#012169"/>
+                <path d="M0,0 L30,18 M30,0 L0,18" stroke="#fff" stroke-width="3.5"/>
+                <path d="M0,0 L30,18 M30,0 L0,18" stroke="#C8102E" stroke-width="1.5"/>
+                <path d="M15,0 V18 M0,9 H30" stroke="#fff" stroke-width="6"/>
+                <path d="M15,0 V18 M0,9 H30" stroke="#C8102E" stroke-width="3"/>
+              </svg>
+              <span class="sr-only">English</span>
+            </button>
+          </div>
+          <a class="app-home" href="index.html" aria-label="Startseite">
+            <svg class="home-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="M3 9.5 10 3l7 6.5V17h-5v-4H8v4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span class="app-home-label">Startseite</span>
+            <span class="app-home-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap shell">
+      <aside class="side" aria-label="Themen">
+        <p class="side-label">Themen</p>
+        <nav class="topic-nav" aria-label="Themen im Objektbereich">
+          <a class="topic-link is-active" href="#kh004" data-topic="kh004" aria-current="page">
+            <span class="topic-no" aria-hidden="true">01</span>
+            <span class="topic-code">KH004</span>
+          </a>
+          <a class="topic-link" href="#kh004bis" data-topic="kh004bis">
+            <span class="topic-no" aria-hidden="true">02</span>
+            <span class="topic-code">KH004bis</span>
+          </a>
+          <a class="topic-link" href="#unreferenced" data-topic="unreferenced">
+            <span class="topic-no" aria-hidden="true">03</span>
+            <span class="topic-code">Unreferenced</span>
+          </a>
+        </nav>
+        <a class="side-back" href="index.html">← Zur Startseite</a>
+      </aside>
+
+      <main class="content" id="inhalt">
+        <section class="panel" id="kh004" data-panel="kh004" aria-labelledby="kh004-title">
+          <p class="kicker">Thema 01</p>
+          <h1 class="panel-title" id="kh004-title">KH004</h1>
+          <p class="panel-lead" lang="de" data-doc-lang="de">Tatsächlicher Bericht — was an der Lover's Bridge wirklich geschah.</p>
+          <p class="panel-lead" lang="en" data-doc-lang="en" hidden>Actual report — what really happened at Lover's Bridge.</p>
+
+          <article class="case-file case-file--restricted" lang="de" data-doc-lang="de" aria-labelledby="kh004-ref-de">
+            <div class="case-band">
+              <span>Städtisches Polizeipräsidium</span>
+              <span class="case-unit">Vorfalls- und Forensikprotokoll</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Aktenzeichen</span>
+                  <span class="case-ref" id="kh004-ref-de">LB-2026-0418-A <span class="case-ref-note">(UNGESCHWÄRZT / VERTRAULICH)</span></span>
+                </div>
+                <span class="case-stamp" aria-hidden="true">Vertraulich</span>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Betreff</dt>
+                  <dd>Brückendetonation und Todesfall — Marlene [Last Name]</dd>
+                </div>
+                <div>
+                  <dt>Zeitpunkt des Vorfalls</dt>
+                  <dd>Gegen 20:02 Uhr</dd>
+                </div>
+                <div>
+                  <dt>Ort</dt>
+                  <dd>Lover's Bridge — östlicher Brückenteil / Bauwerksannäherung</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Zusammenfassung der Erkenntnisse</h2>
+                <p>Gegen 20:02 Uhr beschädigte eine hochenergetische Detonation strukturelle Bauteile der Lover's Bridge. Die Einsatzkräfte fanden das Fahrzeug des Opfers unmittelbar im Explosionsbereich nahe dem Brückenbauwerk vor.</p>
+              </section>
+
+              <section class="case-section">
+                <h2>Tatort- und Opferdetails</h2>
+                <p>Das Fahrzeug wies starke Explosionsüberdrücke sowie Splitter- und Trümmereinschläge auf, wie sie für eine unmittelbare Nähe zur Detonation typisch sind. Marlene [Last Name] wurde tot im Fahrzeug am Tatort aufgefunden. Nahe der Fundstelle sichergestellte Bauunterlagen und Notizen deuteten darauf hin, dass sie vor der Detonation die kürzlich abgeschlossenen Restaurierungsarbeiten begutachtet hatte.</p>
+              </section>
+
+              <div class="case-status">
+                <span class="case-status-label">Status</span>
+                <span class="case-status-value">Laufend / Zurückgehalten — möglicher gezielter Vorfall mit Bezug zur Restaurierungsprüfung.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-file case-file--restricted" lang="en" data-doc-lang="en" aria-labelledby="kh004-ref-en" hidden>
+            <div class="case-band">
+              <span>Municipal Police Department</span>
+              <span class="case-unit">Incident &amp; Forensic Log</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Case ref</span>
+                  <span class="case-ref" id="kh004-ref-en">LB-2026-0418-A <span class="case-ref-note">(UNREDACTED / RESTRICTED)</span></span>
+                </div>
+                <span class="case-stamp" aria-hidden="true">Restricted</span>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Subject</dt>
+                  <dd>Bridge Detonation &amp; Fatality — Marlene [Last Name]</dd>
+                </div>
+                <div>
+                  <dt>Time of incident</dt>
+                  <dd>Approx. 20:02 (8:02 PM)</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>Lover's Bridge — East Span / Structural Approach Zone</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Summary of Findings</h2>
+                <p>At approximately 20:02, a high-energy detonation damaged structural elements along Lover's Bridge. Responding units located the victim's vehicle stopped within the immediate blast perimeter near the bridge structure.</p>
+              </section>
+
+              <section class="case-section">
+                <h2>Scene &amp; Victim Details</h2>
+                <p>The vehicle showed severe blast overpressure and shrapnel/debris impact consistent with proximity to the detonation. Marlene [Last Name] was found deceased inside the vehicle at the scene. Structural documentation and field notes recovered near the site indicated she had been inspecting recently completed restoration work prior to the blast.</p>
+              </section>
+
+              <div class="case-status">
+                <span class="case-status-label">Status</span>
+                <span class="case-status-value">Active / Withheld — Potential Targeted Incident Linked to Restoration Audit.</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="kh004bis" data-panel="kh004bis" aria-labelledby="kh004bis-title" hidden>
+          <p class="kicker">Thema 02</p>
+          <h1 class="panel-title" id="kh004bis-title">KH004bis</h1>
+          <p class="panel-lead" lang="de" data-doc-lang="de">Gefälschter Bericht — was Inspektor Meyer Ihnen zeigte.</p>
+          <p class="panel-lead" lang="en" data-doc-lang="en" hidden>Falsified report — what Inspector Meyer showed you.</p>
+
+          <article class="case-file" lang="de" data-doc-lang="de" aria-labelledby="kh004bis-ref-de">
+            <div class="case-band">
+              <span>Städtisches Polizeipräsidium</span>
+              <span class="case-unit">Verkehrs- und Unfallabteilung</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Aktenzeichen</span>
+                  <span class="case-ref" id="kh004bis-ref-de">TR-2026-0418-S <span class="case-ref-note">(UNTERGESCHOBENE ZUSAMMENFASSUNG)</span></span>
+                </div>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Betreff</dt>
+                  <dd>Selbstunfall — Marlene [Last Name]</dd>
+                </div>
+                <div>
+                  <dt>Zeitpunkt des Vorfalls</dt>
+                  <dd>Gegen 20:05 Uhr</dd>
+                </div>
+                <div>
+                  <dt>Ort</dt>
+                  <dd>Südliche Zufahrtsstraße, ca. 1,8 km südlich der Lover's Bridge</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Zusammenfassung der Erkenntnisse</h2>
+                <p>Gegen 20:05 Uhr wurden Streifenbeamte zu einem Selbstunfall auf der südlichen Zufahrtsstraße gerufen, knapp zwei Kilometer von der Lover's Bridge entfernt. Die Fahrerin, Marlene [Last Name], war in südlicher Richtung unterwegs, als das Fahrzeug in einer nassen Kurve von der Fahrbahn abkam und gegen eine Betonböschung prallte.</p>
+              </section>
+
+              <section class="case-section">
+                <h2>Bewertung</h2>
+                <p>Der Rettungsdienst stellte den Tod der Fahrerin am Unfallort fest. Die Straßenverhältnisse am Abend waren feucht, bei eingeschränkter Sicht.</p>
+              </section>
+
+              <div class="case-status">
+                <span class="case-status-label">Status</span>
+                <span class="case-status-value">Abgeschlossen — Unfallbedingter Kontrollverlust.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-file" lang="en" data-doc-lang="en" aria-labelledby="kh004bis-ref-en" hidden>
+            <div class="case-band">
+              <span>Municipal Police Department</span>
+              <span class="case-unit">Traffic &amp; Accident Bureau</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Case ref</span>
+                  <span class="case-ref" id="kh004bis-ref-en">TR-2026-0418-S <span class="case-ref-note">(SUPPLANTED SUMMARY)</span></span>
+                </div>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Subject</dt>
+                  <dd>Single-Vehicle Collision — Marlene [Last Name]</dd>
+                </div>
+                <div>
+                  <dt>Time of incident</dt>
+                  <dd>Approx. 20:05 (8:05 PM)</dd>
+                </div>
+                <div>
+                  <dt>Location</dt>
+                  <dd>South Access Road, approx. 1.8 km south of Lover's Bridge</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Summary of Findings</h2>
+                <p>At approximately 20:05, patrol officers responded to a single-vehicle crash on the southern approach road nearly two kilometers away from Lover's Bridge. The driver, Marlene [Last Name], was traveling southbound when the vehicle left the roadway on a wet bend and struck a concrete embankment.</p>
+              </section>
+
+              <section class="case-section">
+                <h2>Assessment</h2>
+                <p>Emergency services pronounced the driver deceased at the scene. Evening road conditions were damp with reduced visibility.</p>
+              </section>
+
+              <div class="case-status">
+                <span class="case-status-label">Status</span>
+                <span class="case-status-value">Closed — Accidental Loss of Control.</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="unreferenced" data-panel="unreferenced" aria-labelledby="unreferenced-title" hidden>
+          <p class="kicker">Thema 03</p>
+          <h1 class="panel-title" id="unreferenced-title">Unreferenced</h1>
+
+          <article class="case-file case-file--restricted" lang="de" data-doc-lang="de" aria-labelledby="unreferenced-ref-de">
+            <div class="case-band">
+              <span>Vogt Infrastructure</span>
+              <span class="case-unit">Interner Auszahlungs- und Compliance-Datensatz</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Dokumentreferenz</span>
+                  <span class="case-ref" id="unreferenced-ref-de">VI-FIN-2026-0819-C</span>
+                </div>
+                <span class="case-stamp" aria-hidden="true">Vertraulich</span>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Unternehmen</dt>
+                  <dd>Vogt Infrastructure</dd>
+                </div>
+                <div>
+                  <dt>Genehmigt von</dt>
+                  <dd>Henrik Vogt, Chief Executive Officer</dd>
+                </div>
+                <div>
+                  <dt>Zeit</dt>
+                  <dd>Gegen 21:40 Uhr</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Transaktionsübersicht</h2>
+                <dl class="case-rows">
+                  <div>
+                    <dt>Zahlungsmethode</dt>
+                    <dd>Nicht gekennzeichnete Barauszahlung</dd>
+                  </div>
+                  <div>
+                    <dt>Gezahlter Betrag</dt>
+                    <dd class="case-amount">350.000 €</dd>
+                  </div>
+                  <div>
+                    <dt>Empfänger / Aktenreferenz</dt>
+                    <dd>Fallakte LB-2026-0418-A (Vorfall Lover's Bridge)</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="case-section">
+                <h2>Genehmigter Zweck</h2>
+                <p>Beschleunigte Überarbeitung und Neuklassifizierung der Vorfallsunterlagen zur Detonation und zum Todesfall an der Lover's Bridge mit Marlene [Last Name], wobei Hinweise auf die Bauwerksprüfung entfernt und das Ereignis als nicht in Zusammenhang stehender Verkehrsunfall auf der südlichen Zufahrtsstraße erfasst werden.</p>
+              </section>
+            </div>
+          </article>
+
+          <article class="case-file case-file--restricted" lang="en" data-doc-lang="en" aria-labelledby="unreferenced-ref-en" hidden>
+            <div class="case-band">
+              <span>Vogt Infrastructure</span>
+              <span class="case-unit">Internal Disbursement &amp; Compliance Record</span>
+            </div>
+            <div class="case-body">
+              <div class="case-head">
+                <div>
+                  <span class="case-label">Document ref</span>
+                  <span class="case-ref" id="unreferenced-ref-en">VI-FIN-2026-0819-C</span>
+                </div>
+                <span class="case-stamp" aria-hidden="true">Restricted</span>
+              </div>
+
+              <dl class="case-meta">
+                <div>
+                  <dt>Entity</dt>
+                  <dd>Vogt Infrastructure</dd>
+                </div>
+                <div>
+                  <dt>Authorized by</dt>
+                  <dd>Henrik Vogt, Chief Executive Officer</dd>
+                </div>
+                <div>
+                  <dt>Time</dt>
+                  <dd>Approx. 21:40 (9:40 PM)</dd>
+                </div>
+              </dl>
+
+              <section class="case-section">
+                <h2>Transaction Summary</h2>
+                <dl class="case-rows">
+                  <div>
+                    <dt>Payment method</dt>
+                    <dd>Unmarked Cash Disbursement</dd>
+                  </div>
+                  <div>
+                    <dt>Amount paid</dt>
+                    <dd class="case-amount">€350,000</dd>
+                  </div>
+                  <div>
+                    <dt>Recipient / file reference</dt>
+                    <dd>Case File LB-2026-0418-A (Lover's Bridge Incident)</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="case-section">
+                <h2>Authorized Purpose</h2>
+                <p>Expedited revision and reclassification of incident documentation regarding the Lover's Bridge detonation and fatality involving Marlene [Last Name], removing structural inspection references and recording the event as a non-linked traffic collision on the southern approach road.</p>
+              </section>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-foot">
+      <div class="wrap foot-row">
+        <a class="foot-brand" href="index.html">
+          <img src="locker-key-mark.png" alt="" width="38" height="17">
+          <span>SCHLIESSFACHKONTOR</span>
+        </a>
+        <span>© 2026 · Schließfachvermietung · Objektbereich</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'sfk-zugang';
+      var CODES = { 'L68-KH004#B21': 'kh004' };
+      var TITLES = { kh004: 'KH004', kh004bis: 'KH004bis', unreferenced: 'Unreferenced' };
+
+      var gate = document.getElementById('gate');
+      var app = document.getElementById('app');
+      var form = document.getElementById('gate-form');
+      var input = document.getElementById('gate-code');
+      var status = document.getElementById('gate-status');
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-topic]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+
+      function normalize(value) {
+        return value.replace(/[\s\u00a0]+/g, '').toUpperCase();
+      }
+
+      function setStatus(message, isError) {
+        status.textContent = message;
+        status.classList.toggle('is-error', Boolean(isError));
+      }
+
+      function readCode() {
+        try {
+          return sessionStorage.getItem(STORAGE_KEY);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function isAuthorized() {
+        var code = readCode();
+        return Boolean(code && Object.prototype.hasOwnProperty.call(CODES, code));
+      }
+
+      function topicFromHash() {
+        var hash = window.location.hash.replace('#', '').toLowerCase();
+        for (var i = 0; i < panels.length; i += 1) {
+          if (panels[i].getAttribute('data-panel') === hash) return hash;
+        }
+        return 'kh004';
+      }
+
+      function showTopic(topic) {
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-panel') !== topic;
+        });
+        links.forEach(function (link) {
+          var active = link.getAttribute('data-topic') === topic;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+        document.title = (TITLES[topic] || 'Objektbereich') + ' · SCHLIESSFACHKONTOR';
+      }
+
+      var LANG_KEY = 'sfk-dokumentensprache';
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+      var langDocs = Array.prototype.slice.call(document.querySelectorAll('[data-doc-lang]'));
+
+      function setLang(lang) {
+        langDocs.forEach(function (element) {
+          element.hidden = element.getAttribute('data-doc-lang') !== lang;
+        });
+        langButtons.forEach(function (button) {
+          var active = button.getAttribute('data-lang') === lang;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try {
+          localStorage.setItem(LANG_KEY, lang);
+        } catch (error) {
+          /* Sprache gilt dann nur für diese Seitenansicht. */
+        }
+      }
+
+      langButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setLang(button.getAttribute('data-lang'));
+        });
+      });
+
+      var storedLang = null;
+      try {
+        storedLang = localStorage.getItem(LANG_KEY);
+      } catch (error) {
+        storedLang = null;
+      }
+
+      setLang(storedLang === 'en' ? 'en' : 'de');
+
+      function unlock() {
+        gate.hidden = true;
+        app.hidden = false;
+        showTopic(topicFromHash());
+      }
+
+      if (isAuthorized()) {
+        unlock();
+      } else {
+        input.focus();
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var code = normalize(input.value);
+
+        if (!code) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          setStatus('Bitte geben Sie Ihren Zugangscode ein.', true);
+          return;
+        }
+
+        if (!Object.prototype.hasOwnProperty.call(CODES, code)) {
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          input.select();
+          setStatus('Dieser Zugangscode ist nicht gültig. Bitte prüfen Sie Ihre Eingabe.', true);
+          return;
+        }
+
+        try {
+          sessionStorage.setItem(STORAGE_KEY, code);
+        } catch (error) {
+          /* Zugang gilt dann nur für diese Seitenansicht. */
+        }
+
+        unlock();
+      });
+
+      input.addEventListener('input', function () {
+        input.removeAttribute('aria-invalid');
+        if (status.textContent) setStatus('', false);
+      });
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var topic = link.getAttribute('data-topic');
+          if (window.location.hash !== '#' + topic) {
+            try {
+              history.pushState(null, '', '#' + topic);
+            } catch (error) {
+              window.location.hash = topic;
+            }
+          }
+          showTopic(topic);
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        if (!app.hidden) showTopic(topicFromHash());
+      });
+
+      window.addEventListener('popstate', function () {
+        if (!app.hidden) showTopic(topicFromHash());
+      });
+    })();
+  </script>
+</body>
+</html>
